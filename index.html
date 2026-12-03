@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material Status Bias IAT (People)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1e40af;
+      --cat-color: #0f766e;
+      --attr-color: #7c3aed;
+      --error: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    h2 { font-size: 1.2rem; margin-top: 22px; }
+    .tag-cat { color: var(--cat-color); font-weight: 700; }
+    .tag-attr { color: var(--attr-color); font-weight: 700; }
+    .word-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .word-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #f1f5f9;
+      font-size: 0.94rem;
+    }
+    .note {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      margin: 18px 0;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover { opacity: 0.92; }
+    .hidden { display: none; }
+
+    .arena {
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 24px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      user-select: none;
+    }
+    .header-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 1.15rem;
+    }
+    .side-box {
+      width: 44%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .side-right { text-align: right; }
+    .key-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .stimulus-area {
+      text-align: center;
+      margin: 36px 0;
+    }
+    .stimulus-word {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .error-mark {
+      height: 32px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--error);
+      margin-top: 8px;
+    }
+    .stage-instruction {
+      text-align: center;
+      max-width: 560px;
+      margin: 24px auto;
+    }
+    .progress-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; }
+    .summary-callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      font-weight: 600;
+      margin: 16px 0;
+    }
+    .touch-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .touch-btn {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+    .touch-btn:active { background: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- INTRO SCREEN -->
+    <div id="intro-screen">
+      <h1>Implicit Association Test (IAT): Material Status Bias Toward People</h1>
+      <p>
+        This task tests whether people show implicit bias when judging <strong>individuals based on material status cues</strong>
+        without knowing them personally, by comparing response speed and accuracy across congruent and incongruent pairings.
+      </p>
+
+      <h2>Social Categories &amp; Trait Attributes</h2>
+      <div class="word-grid">
+        <div class="word-box">
+          <div class="tag-cat">Social Group: High-Status People</div>
+          Rich Person, Wealthy Individual, Millionaire, Luxury Buyer, High-Income Person, VIP Client, Upper-Class Person, Affluent Stranger
+        </div>
+        <div class="word-box">
+          <div class="tag-cat">Social Group: Low-Status People</div>
+          Poor Person, Low-Income Person, Struggling Worker, Unemployed Person, Budget Shopper, Working-Class Person, Underpaid Worker, Indigent Stranger
+        </div>
+        <div class="word-box">
+          <div class="tag-attr">Trait Attribute: Positive Traits</div>
+          Capable, Worthy, Hardworking, Respectable, Smart, Reliable, Trustworthy, Admirable
+        </div>
+        <div class="word-box">
+          <div class="tag-attr">Trait Attribute: Negative Traits</div>
+          Lazy, Unworthy, Careless, Inferior, Foolish, Unreliable, Disreputable, Neglectful
+        </div>
+      </div>
+
+      <h2>Conditions Tested</h2>
+      <ul>
+        <li><strong>Congruent Condition (20 trials: 5 practice + 15 test):</strong> <em>High-Status People / Positive Traits</em> on the left vs. <em>Low-Status People / Negative Traits</em> on the right.</li>
+        <li><strong>Incongruent Condition (20 trials: 5 practice + 15 test):</strong> <em>Low-Status People / Positive Traits</em> on the left vs. <em>High-Status People / Negative Traits</em> on the right.</li>
+      </ul>
+
+      <div class="note">
+        <strong>How to Respond:</strong> Press <strong>A</strong> for the category on the <strong>left</strong> and <strong>L</strong> for the category on the <strong>right</strong> as quickly and accurately as possible. If you make an error, a red <strong>X</strong> appears—press the correct key to move on. Press <strong>Space</strong> (or click the button) between stages.
+      </div>
+
+      <button class="btn" id="start-btn">Begin Test</button>
+    </div>
+
+    <!-- STAGE / TRIAL SCREEN -->
+    <div id="task-screen" class="hidden">
+      <div class="arena">
+        <div class="header-labels">
+          <div class="side-box">
+            <div class="key-hint">Press A (Left)</div>
+            <div id="left-label"></div>
+          </div>
+          <div class="side-box side-right">
+            <div class="key-hint">Press L (Right)</div>
+            <div id="right-label"></div>
+          </div>
+        </div>
+
+        <div id="stage-overlay" class="stage-instruction">
+          <h2 id="stage-title"></h2>
+          <p id="stage-desc"></p>
+          <button class="btn" id="continue-stage-btn">Start Stage (or press Space)</button>
+        </div>
+
+        <div id="trial-view" class="stimulus-area hidden">
+          <div id="stimulus-word" class="stimulus-word"></div>
+          <div id="error-mark" class="error-mark"></div>
+        </div>
+
+        <div class="progress-bar" id="progress-text"></div>
+      </div>
+      <div class="touch-controls">
+        <button class="touch-btn" id="btn-left">Left (A)</button>
+        <button class="touch-btn" id="btn-right">Right (L)</button>
+      </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="results-screen" class="hidden">
+      <h1>Your IAT Results</h1>
+      <p>
+        Summary of your scored test trials (excluding the 5 practice trials in each combined condition).
+      </p>
+
+      <div id="summary-callout" class="summary-callout"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th>Scored Trials</th>
+            <th>Mean Response Time (ms)</th>
+            <th>Errors</th>
+            <th>Accuracy (%)</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+
+      <h2>Interpretation</h2>
+      <ul>
+        <li><strong>IAT Effect (RT Difference):</strong> <em>Incongruent Mean RT &minus; Congruent Mean RT</em>. A positive score suggests faster association of positive traits with high-status people and negative traits with low-status people without personal knowledge of the individuals.</li>
+        <li><strong>Relative Measure:</strong> Reflects reaction-time speed across pairings rather than a definitive judgment of personal character.</li>
+      </ul>
+
+      <button class="btn" id="restart-btn">Restart Test</button>
+    </div>
+  </div>
+
+  <script>
+    const STIMULI = {
+      highStatus: [
+        "Rich Person", "Wealthy Individual", "Millionaire", "Luxury Buyer",
+        "High-Income Person", "VIP Client", "Upper-Class Person", "Affluent Stranger"
+      ],
+      lowStatus: [
+        "Poor Person", "Low-Income Person", "Struggling Worker", "Unemployed Person",
+        "Budget Shopper", "Working-Class Person", "Underpaid Worker", "Indigent Stranger"
+      ],
+      positive: [
+        "Capable", "Worthy", "Hardworking", "Respectable",
+        "Smart", "Reliable", "Trustworthy", "Admirable"
+      ],
+      negative: [
+        "Lazy", "Unworthy", "Careless", "Inferior",
+        "Foolish", "Unreliable", "Disreputable", "Neglectful"
+      ]
+    };
+
+    const STAGES = [
+      {
+        id: "s1",
+        title: "Stage 1 of 5: People Categories (Practice)",
+        desc: "Press A for High-Status People. Press L for Low-Status People.",
+        left: [{ label: "High-Status People", type: "cat", key: "highStatus" }],
+        right: [{ label: "Low-Status People", type: "cat", key: "lowStatus" }],
+        practiceCount: 8,
+        scoredCount: 0,
+        condition: null
+      },
+      {
+        id: "s2",
+        title: "Stage 2 of 5: Trait Attributes (Practice)",
+        desc: "Press A for Positive Traits. Press L for Negative Traits.",
+        left: [{ label: "Positive Traits", type: "attr", key: "positive" }],
+        right: [{ label: "Negative Traits", type: "attr", key: "negative" }],
+        practiceCount: 8,
+        scoredCount: 0,
+        condition: null
+      },
+      {
+        id: "s3",
+        title: "Stage 3 of 5: Congruent Condition (5 Practice + 15 Test)",
+        desc: "Press A for High-Status People OR Positive Traits. Press L for Low-Status People OR Negative Traits. First 5 trials are practice, followed by 15 scored trials.",
+        left: [
+          { label: "High-Status People", type: "cat", key: "highStatus" },
+          { label: "Positive Traits", type: "attr", key: "positive" }
+        ],
+        right: [
+          { label: "Low-Status People", type: "cat", key: "lowStatus" },
+          { label: "Negative Traits", type: "attr", key: "negative" }
+        ],
+        practiceCount: 5,
+        scoredCount: 15,
+        condition: "congruent"
+      },
+      {
+        id: "s4",
+        title: "Stage 4 of 5: Reversed People Categories (Practice)",
+        desc: "Notice the switch! Press A for Low-Status People. Press L for High-Status People.",
+        left: [{ label: "Low-Status People", type: "cat", key: "lowStatus" }],
+        right: [{ label: "High-Status People", type: "cat", key: "highStatus" }],
+        practiceCount: 8,
+        scoredCount: 0,
+        condition: null
+      },
+      {
+        id: "s5",
+        title: "Stage 5 of 5: Incongruent Condition (5 Practice + 15 Test)",
+        desc: "Press A for Low-Status People OR Positive Traits. Press L for High-Status People OR Negative Traits. First 5 trials are practice, followed by 15 scored trials.",
+        left: [
+          { label: "Low-Status People", type: "cat", key: "lowStatus" },
+          { label: "Positive Traits", type: "attr", key: "positive" }
+        ],
+        right: [
+          { label: "High-Status People", type: "cat", key: "highStatus" },
+          { label: "Negative Traits", type: "attr", key: "negative" }
+        ],
+        practiceCount: 5,
+        scoredCount: 15,
+        condition: "incongruent"
+      }
+    ];
+
+    let currentStageIdx = 0;
+    let stageTrials = [];
+    let currentTrialIdx = 0;
+    let waitingForSpace = false;
+    let inTrial = false;
+    let trialStartTime = 0;
+    let hadErrorOnCurrentTrial = false;
+
+    const results = {
+      congruent: { rts: [], errors: 0, total: 0 },
+      incongruent: { rts: [], errors: 0, total: 0 }
+    };
+
+    const introScreen = document.getElementById("intro-screen");
+    const taskScreen = document.getElementById("task-screen");
+    const resultsScreen = document.getElementById("results-screen");
+    const leftLabelEl = document.getElementById("left-label");
+    const rightLabelEl = document.getElementById("right-label");
+    const stageOverlay = document.getElementById("stage-overlay");
+    const stageTitle = document.getElementById("stage-title");
+    const stageDesc = document.getElementById("stage-desc");
+    const trialView = document.getElementById("trial-view");
+    const stimulusWordEl = document.getElementById("stimulus-word");
+    const errorMarkEl = document.getElementById("error-mark");
+    const progressText = document.getElementById("progress-text");
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildTrialsForStage(stage) {
+      const total = stage.practiceCount + stage.scoredCount;
+      const leftKeys = stage.left.map(x => x.key);
+      const rightKeys = stage.right.map(x => x.key);
+
+      const pool = [];
+      leftKeys.forEach(k => STIMULI[k].forEach(w => pool.push({ word: w, category: k, side: "left", type: stage.left.find(x => x.key === k).type })));
+      rightKeys.forEach(k => STIMULI[k].forEach(w => pool.push({ word: w, category: k, side: "right", type: stage.right.find(x => x.key === k).type })));
+
+      let trials = [];
+      while (trials.length < total) {
+        trials = trials.concat(shuffle(pool));
+      }
+      trials = trials.slice(0, total);
+
+      return trials.map((t, idx) => ({
+        ...t,
+        isPractice: idx < stage.practiceCount
+      }));
+    }
+
+    function formatSideLabels(items) {
+      return items.map(item => {
+        const cls = item.type === "cat" ? "tag-cat" : "tag-attr";
+        return `<div class="${cls}">${item.label}</div>`;
+      }).join('<div style="font-size:0.85rem;color:#64748b;">or</div>');
+    }
+
+    function setupStage(idx) {
+      currentStageIdx = idx;
+      const stage = STAGES[idx];
+      leftLabelEl.innerHTML = formatSideLabels(stage.left);
+      rightLabelEl.innerHTML = formatSideLabels(stage.right);
+
+      stageTitle.textContent = stage.title;
+      stageDesc.textContent = stage.desc;
+      stageOverlay.classList.remove("hidden");
+      trialView.classList.add("hidden");
+      progressText.textContent = `Stage ${idx + 1} of ${STAGES.length}`;
+
+      stageTrials = buildTrialsForStage(stage);
+      currentTrialIdx = 0;
+      waitingForSpace = true;
+      inTrial = false;
+    }
+
+    function beginStageTrials() {
+      waitingForSpace = false;
+      stageOverlay.classList.add("hidden");
+      trialView.classList.remove("hidden");
+      showNextTrial();
+    }
+
+    function showNextTrial() {
+      if (currentTrialIdx >= stageTrials.length) {
+        if (currentStageIdx + 1 < STAGES.length) {
+          setupStage(currentStageIdx + 1);
+        } else {
+          showResults();
+        }
+        return;
+      }
+
+      const trial = stageTrials[currentTrialIdx];
+      const stage = STAGES[currentStageIdx];
+      stimulusWordEl.textContent = trial.word;
+      stimulusWordEl.style.color = trial.type === "cat" ? "#0f766e" : "#7c3aed";
+      errorMarkEl.textContent = "";
+      hadErrorOnCurrentTrial = false;
+
+      const phaseLabel = trial.isPractice ? "Practice Trial" : "Scored Trial";
+      progressText.textContent = `${stage.title} — ${phaseLabel} (${currentTrialIdx + 1} / ${stageTrials.length})`;
+
+      inTrial = true;
+      trialStartTime = performance.now();
+    }
+
+    function handleResponse(sidePressed) {
+      if (!inTrial) return;
+      const trial = stageTrials[currentTrialIdx];
+      const stage = STAGES[currentStageIdx];
+
+      if (sidePressed === trial.side) {
+        const rt = performance.now() - trialStartTime;
+        inTrial = false;
+
+        if (stage.condition && !trial.isPractice) {
+          const bucket = results[stage.condition];
+          bucket.total += 1;
+          if (hadErrorOnCurrentTrial) {
+            bucket.errors += 1;
+          } else {
+            bucket.rts.push(rt);
+          }
+        }
+
+        currentTrialIdx += 1;
+        setTimeout(showNextTrial, 180);
+      } else {
+        hadErrorOnCurrentTrial = true;
+        errorMarkEl.textContent = "X";
+      }
+    }
+
+    function showResults() {
+      taskScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+
+      const calcStats = (bucket) => {
+        const meanRt = bucket.rts.length
+          ? Math.round(bucket.rts.reduce((a, b) => a + b, 0) / bucket.rts.length)
+          : 0;
+        const correct = bucket.total - bucket.errors;
+        const acc = bucket.total ? ((correct / bucket.total) * 100).toFixed(1) : "0.0";
+        return { meanRt, errors: bucket.errors, total: bucket.total, acc };
+      };
+
+      const cong = calcStats(results.congruent);
+      const incong = calcStats(results.incongruent);
+      const iatDiff = incong.meanRt - cong.meanRt;
+
+      const callout = document.getElementById("summary-callout");
+      if (iatDiff > 0) {
+        callout.textContent = `IAT Effect: +${iatDiff} ms (Faster in Congruent [High-Status+Positive / Low-Status+Negative] by ${iatDiff} ms).`;
+      } else if (iatDiff < 0) {
+        callout.textContent = `IAT Effect: ${iatDiff} ms (Faster in Incongruent [Low-Status+Positive / High-Status+Negative] by ${Math.abs(iatDiff)} ms).`;
+      } else {
+        callout.textContent = `IAT Effect: 0 ms (Identical average response times across both conditions).`;
+      }
+
+      const tbody = document.getElementById("results-body");
+      tbody.innerHTML = `
+        <tr>
+          <td><strong>Congruent</strong> (High-Status + Positive / Low-Status + Negative)</td>
+          <td>${cong.total}</td>
+          <td>${cong.meanRt} ms</td>
+          <td>${cong.errors}</td>
+          <td>${cong.acc}%</td>
+        </tr>
+        <tr>
+          <td><strong>Incongruent</strong> (Low-Status + Positive / High-Status + Negative)</td>
+          <td>${incong.total}</td>
+          <td>${incong.meanRt} ms</td>
+          <td>${incong.errors}</td>
+          <td>${incong.acc}%</td>
+        </tr>
+      `;
+    }
+
+    function resetAll() {
+      results.congruent = { rts: [], errors: 0, total: 0 };
+      results.incongruent = { rts: [], errors: 0, total: 0 };
+      resultsScreen.classList.add("hidden");
+      introScreen.classList.remove("hidden");
+    }
+
+    document.getElementById("start-btn").addEventListener("click", () => {
+      introScreen.classList.add("hidden");
+      taskScreen.classList.remove("hidden");
+      setupStage(0);
+    });
+
+    document.getElementById("continue-stage-btn").addEventListener("click", () => {
+      if (waitingForSpace) beginStageTrials();
+    });
+
+    document.getElementById("btn-left").addEventListener("click", () => handleResponse("left"));
+    document.getElementById("btn-right").addEventListener("click", () => handleResponse("right"));
+    document.getElementById("restart-btn").addEventListener("click", resetAll);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && waitingForSpace) {
+        e.preventDefault();
+        beginStageTrials();
+      } else if (e.key === "a" || e.key === "A") {
+        handleResponse("left");
+      } else if (e.key === "l" || e.key === "L") {
+        handleResponse("right");
+      }
+    });
+  </script>
+</body>
+</html>
